@@ -1,7 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import PropertiesPage from './presentation/pages/PropertiesPage';
-import CreatePropertyPage from './presentation/pages/CreatePropertyPage';
 
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -9,6 +8,7 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
+import CreatePage from './presentation/pages/CreatePage';
 
 function App() {
   return (
@@ -31,7 +31,7 @@ function App() {
         <Box mt={4}>
           <Routes>
             <Route path="/" element={<PropertiesPage />} />
-            <Route path="/create" element={<CreatePropertyPage />} />
+            <Route path="/create" element={<CreatePage />} />
           </Routes>
         </Box>
       </Container>

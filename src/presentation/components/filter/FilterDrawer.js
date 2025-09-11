@@ -43,7 +43,11 @@ export default function FiltrosDrawer({ onApply }) {
   };
 
   const borrarFiltros = () => {
-    const valoresIniciales = { nombre: "", direccion: "", precio: [0, 1000000] };
+    const valoresIniciales = {
+      nombre: "",
+      direccion: "",
+      precio: [0, 1000000],
+    };
     setFiltros(valoresIniciales);
     onApply({
       Nombre: "",
@@ -55,12 +59,24 @@ export default function FiltrosDrawer({ onApply }) {
 
   return (
     <>
-      <IconButton onClick={toggleDrawer(true)} color="primary" aria-label="Abrir filtros">
-        <FilterListIcon />
-      </IconButton>
+      <Button
+        onClick={toggleDrawer(true)}
+        color="primary"
+        startIcon={<FilterListIcon />}
+        sx={{ fontWeight: "bold", textTransform: "none" }}
+      >
+        Filtros
+      </Button>
 
       <Drawer anchor="right" open={open} onClose={toggleDrawer(false)}>
-        <Box sx={{ width: 320, display: "flex", flexDirection: "column", height: "100%" }}>
+        <Box
+          sx={{
+            width: 320,
+            display: "flex",
+            flexDirection: "column",
+            height: "100%",
+          }}
+        >
           <Box
             sx={{
               display: "flex",
@@ -70,7 +86,11 @@ export default function FiltrosDrawer({ onApply }) {
             }}
           >
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-              <IconButton onClick={toggleDrawer(false)} size="small" aria-label="Cerrar filtros">
+              <IconButton
+                onClick={toggleDrawer(false)}
+                size="small"
+                aria-label="Cerrar filtros"
+              >
                 <ArrowBackIcon />
               </IconButton>
               <Typography variant="h6" sx={{ fontWeight: "bold" }}>
@@ -139,7 +159,12 @@ export default function FiltrosDrawer({ onApply }) {
           </Box>
 
           <Box sx={{ p: 2 }}>
-            <Button variant="contained" color="primary" fullWidth onClick={aplicarFiltros}>
+            <Button
+              variant="contained"
+              color="primary"
+              fullWidth
+              onClick={aplicarFiltros}
+            >
               Aplicar filtros
             </Button>
           </Box>
