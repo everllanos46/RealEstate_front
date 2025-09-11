@@ -202,6 +202,7 @@ export default function CreatePropertyStep({
                   name="imageFile"
                   accept="image/*"
                   hidden
+                  data-testid="image-input"
                   onChange={handleChange}
                 />
               </Button>

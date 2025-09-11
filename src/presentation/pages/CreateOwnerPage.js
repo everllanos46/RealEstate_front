@@ -198,17 +198,20 @@ export default function CreateOwnerStep({
                   type="file"
                   name="imageFile"
                   accept="image/*"
+                  data-testid="image-input"
                   hidden
                   onChange={handleChange}
                 />
               </Button>
             ) : (
               <Card sx={{ maxWidth: 300 }}>
-                <Avatar
-                  src={form.imagePreview}
-                  alt="Vista previa"
-                  sx={{ width: 120, height: 120, margin: "0 auto", mt: 2 }}
-                />
+                {form?.imageFile && (
+                  <Avatar
+                    src={form.imagePreview}
+                    alt="Vista previa"
+                    sx={{ width: 120, height: 120, margin: "0 auto", mt: 2 }}
+                  />
+                )}
                 <CardContent
                   sx={{
                     display: "flex",
@@ -233,6 +236,7 @@ export default function CreateOwnerStep({
                     onClick={handleRemoveImage}
                     size="small"
                     color="error"
+                    data-testid="delete-image-button"
                   >
                     <DeleteIcon />
                   </IconButton>

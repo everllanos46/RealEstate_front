@@ -29,8 +29,8 @@ export default function PropertiesPage() {
         TamanoPagina: itemsPerPage,
       });
 
-      setProperties(res.data.properties || []);
-      setTotalCount(res.data.totalCount || 0);
+      setProperties(res?.data?.properties || []);
+      setTotalCount(res?.data?.totalCount || 0);
     } catch (error) {
       console.error("Error cargando propiedades:", error);
       setProperties([]);
